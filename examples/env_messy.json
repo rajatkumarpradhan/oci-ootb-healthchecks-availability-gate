@@ -1,0 +1,20 @@
+{
+  "monitors": [
+    {"id": "mon-1", "name": "storefront-https", "enabled": true,
+     "required": true, "slo": 99.9,
+     "vantage_points": ["bom", "hyd", "del"], "alarm": true},
+    {"id": "mon-2", "name": "payments-api", "enabled": true,
+     "required": true, "slo": 99.95,
+     "vantage_points": ["bom", "hyd"], "alarm": false},
+    {"id": "mon-3", "name": "legacy-status", "enabled": false,
+     "required": true, "slo": 99.0,
+     "vantage_points": ["bom"], "alarm": false}
+  ],
+  "results": [
+    {"monitor_id": "mon-1", "vantage_point": "bom", "total": 1000, "failed": 3},
+    {"monitor_id": "mon-1", "vantage_point": "hyd", "total": 1000, "failed": 2},
+    {"monitor_id": "mon-1", "vantage_point": "del", "total": 1000, "failed": 1000},
+    {"monitor_id": "mon-2", "vantage_point": "bom", "total": 1000, "failed": 40},
+    {"monitor_id": "mon-2", "vantage_point": "hyd", "total": 1000, "failed": 40}
+  ]
+}
